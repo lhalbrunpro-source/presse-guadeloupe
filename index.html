@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Annuaire Presse Guadeloupe 2026 — EVO'S AGENCY</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface2: #f7f7f8;
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.14);
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-tertiary: #aeaeb2;
+    --blue: #0071e3;
+    --blue-light: #e8f1fc;
+    --green: #28a745;
+    --green-light: #e8f5eb;
+    --orange: #e8610a;
+    --orange-light: #fff3e8;
+    --purple: #7d4cdb;
+    --purple-light: #f0ebfc;
+    --red: #d70015;
+    --red-light: #fdeef0;
+    --teal: #00a0a0;
+    --teal-light: #e5f5f5;
+    --radius: 12px;
+    --radius-lg: 18px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.05);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text-primary); min-height: 100vh; font-size: 14px; -webkit-font-smoothing: antialiased; }
+
+  /* TOPBAR */
+  .topbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.92); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border); padding: 0 32px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+  .topbar-brand { display: flex; align-items: center; gap: 12px; }
+  .topbar-logo { width: 28px; height: 28px; background: linear-gradient(135deg, #0071e3, #5ac8fa); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; }
+  .topbar-title { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; }
+  .topbar-subtitle { font-size: 11px; color: var(--text-tertiary); }
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+  .badge-count { background: var(--blue); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; }
+  .btn-export { background: var(--text-primary); color: #fff; font-size: 13px; font-weight: 500; padding: 7px 16px; border-radius: 20px; border: none; cursor: pointer; transition: opacity 0.15s; }
+  .btn-export:hover { opacity: 0.75; }
+
+  /* HERO */
+  .hero { padding: 40px 32px 24px; }
+  .hero h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.1; margin-bottom: 8px; }
+  .hero p { font-size: 15px; color: var(--text-secondary); }
+
+  /* STATS */
+  .stats-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; padding: 0 32px 24px; }
+  .stat-card { background: var(--surface); border-radius: var(--radius); padding: 14px 16px; border: 1px solid var(--border); cursor: pointer; transition: all 0.2s ease; position: relative; overflow: hidden; }
+  .stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: var(--radius) var(--radius) 0 0; opacity: 0; transition: opacity 0.2s; }
+  .stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .stat-card.active::before { opacity: 1; }
+  .stat-card[data-type="all"]::before { background: var(--text-primary); }
+  .stat-card[data-type="all"] .stat-num { color: var(--text-primary); }
+  .stat-card[data-type="radio"]::before { background: var(--orange); }
+  .stat-card[data-type="radio"] .stat-num { color: var(--orange); }
+  .stat-card[data-type="tv"]::before { background: var(--blue); }
+  .stat-card[data-type="tv"] .stat-num { color: var(--blue); }
+  .stat-card[data-type="presse"]::before { background: var(--red); }
+  .stat-card[data-type="presse"] .stat-num { color: var(--red); }
+  .stat-card[data-type="web"]::before { background: var(--purple); }
+  .stat-card[data-type="web"] .stat-num { color: var(--purple); }
+  .stat-card[data-type="magazine"]::before { background: var(--teal); }
+  .stat-card[data-type="magazine"] .stat-num { color: var(--teal); }
+  .stat-card[data-type="regie"]::before { background: var(--green); }
+  .stat-card[data-type="regie"] .stat-num { color: var(--green); }
+  .stat-card[data-type="institutionnel"]::before { background: #8e5ea2; }
+  .stat-card[data-type="institutionnel"] .stat-num { color: #8e5ea2; }
+  .stat-num { font-size: 26px; font-weight: 700; letter-spacing: -0.8px; line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 10px; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; }
+  .stat-icon { font-size: 18px; margin-bottom: 6px; }
+
+  /* CONTROLS */
+  .controls { padding: 0 32px 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .search-wrap { position: relative; flex: 1; min-width: 220px; max-width: 360px; }
+  .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-tertiary); font-size: 14px; pointer-events: none; }
+  .search-input { width: 100%; padding: 9px 16px 9px 36px; border: 1px solid var(--border-strong); border-radius: 10px; font-size: 14px; font-family: inherit; background: var(--surface); color: var(--text-primary); outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+  .search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,113,227,0.12); }
+  .search-input::placeholder { color: var(--text-tertiary); }
+  select.filter-select { padding: 9px 32px 9px 12px; border: 1px solid var(--border-strong); border-radius: 10px; font-size: 13px; font-family: inherit; background: var(--surface); color: var(--text-primary); outline: none; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236e6e73'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; transition: border-color 0.15s; }
+  select.filter-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,113,227,0.12); }
+  .view-toggle { display: flex; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; }
+  .view-btn { padding: 9px 14px; border: none; background: transparent; cursor: pointer; font-size: 15px; color: var(--text-secondary); transition: all 0.15s; }
+  .view-btn.active { background: var(--text-primary); color: #fff; }
+
+  .results-info { padding: 0 32px 14px; font-size: 12px; color: var(--text-tertiary); font-weight: 500; }
+
+  /* TABLE */
+  .table-wrap { padding: 0 32px 32px; overflow-x: auto; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow); }
+  thead th { background: var(--surface2); padding: 11px 14px; text-align: left; font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.6px; border-bottom: 1px solid var(--border); cursor: pointer; white-space: nowrap; user-select: none; transition: background 0.15s; }
+  thead th:hover { background: #f0f0f2; }
+  thead th .sort-icon { display: inline-block; margin-left: 5px; opacity: 0.4; font-size: 10px; }
+  thead th.sorted-asc .sort-icon::after { content: '↑'; opacity: 1; }
+  thead th.sorted-desc .sort-icon::after { content: '↓'; opacity: 1; }
+  thead th:not(.sorted-asc):not(.sorted-desc) .sort-icon::after { content: '↕'; }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.12s; cursor: pointer; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #f9f9fb; }
+  td { padding: 12px 14px; font-size: 13px; color: var(--text-primary); vertical-align: middle; }
+  .td-name { font-weight: 600; font-size: 13px; letter-spacing: -0.1px; max-width: 180px; }
+  .td-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* BADGES */
+  .type-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 20px; font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+  .type-radio { background: var(--orange-light); color: var(--orange); }
+  .type-tv { background: var(--blue-light); color: var(--blue); }
+  .type-presse { background: var(--red-light); color: var(--red); }
+  .type-web { background: var(--purple-light); color: var(--purple); }
+  .type-magazine { background: var(--teal-light); color: var(--teal); }
+  .type-regie { background: var(--green-light); color: var(--green); }
+  .type-institutionnel { background: #f0ebfc; color: #7d4cdb; }
+  .isle-badge { display: inline-flex; padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 600; background: var(--bg); color: var(--text-secondary); border: 1px solid var(--border-strong); white-space: nowrap; }
+  .status-active { color: var(--green); font-weight: 600; font-size: 11px; }
+  .status-inactive { color: var(--red); font-weight: 600; font-size: 11px; }
+  .status-verify { color: var(--orange); font-weight: 600; font-size: 11px; }
+
+  .contact-cell { font-size: 12px; color: var(--text-secondary); max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .contact-cell a { color: var(--blue); text-decoration: none; }
+  .contact-cell a:hover { text-decoration: underline; }
+
+  .btn-voir { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 11px; font-family: inherit; color: var(--text-secondary); transition: all 0.15s; }
+  .btn-voir:hover { background: var(--blue-light); color: var(--blue); border-color: var(--blue); }
+
+  /* CARDS */
+  .cards-grid { padding: 0 32px 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .media-card { background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 20px; transition: all 0.2s ease; cursor: pointer; box-shadow: var(--shadow); }
+  .media-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); border-color: rgba(0,0,0,0.12); }
+  .card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
+  .card-avatar { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .card-title-wrap { flex: 1; min-width: 0; }
+  .card-name { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; color: var(--text-primary); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-group { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .card-badges { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 14px; }
+  .card-contacts { display: flex; flex-direction: column; gap: 7px; }
+  .contact-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); }
+  .contact-icon { width: 24px; height: 24px; background: var(--bg); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; border: 1px solid var(--border); }
+  .contact-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .contact-text a { color: var(--blue); text-decoration: none; }
+  .link-icon { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 7px; background: var(--bg); border: 1px solid var(--border); font-size: 12px; text-decoration: none; color: var(--text-secondary); transition: all 0.15s; margin-right: 3px; }
+  .link-icon:hover { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+  .card-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .card-director { font-size: 11px; color: var(--text-tertiary); }
+  .card-director strong { color: var(--text-secondary); font-weight: 600; }
+  .card-links { display: flex; gap: 4px; }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(8px); z-index: 1000; align-items: center; justify-content: center; padding: 24px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--surface); border-radius: 20px; width: 100%; max-width: 660px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 80px rgba(0,0,0,0.2); animation: modalIn 0.25s ease; }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  .modal-header { padding: 24px 24px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 16px; }
+  .modal-avatar { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+  .modal-title { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.2; }
+  .modal-type-group { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .modal-close { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; background: var(--bg); border: 1px solid var(--border); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); transition: all 0.15s; flex-shrink: 0; }
+  .modal-close:hover { background: var(--border); }
+  .modal-body { padding: 20px 24px; }
+  .modal-section { margin-bottom: 20px; }
+  .modal-section-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-tertiary); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .modal-row { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.04); font-size: 13px; }
+  .modal-row:last-child { border-bottom: none; }
+  .modal-row-label { font-weight: 600; color: var(--text-secondary); min-width: 140px; flex-shrink: 0; font-size: 12px; padding-top: 1px; }
+  .modal-row-value { color: var(--text-primary); word-break: break-word; line-height: 1.5; }
+  .modal-row-value a { color: var(--blue); text-decoration: none; }
+  .modal-row-value a:hover { text-decoration: underline; }
+  .warning-badge { display: inline-flex; align-items: center; gap: 4px; background: #fff3e8; color: var(--orange); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; margin-top: 4px; }
+
+  /* EMPTY */
+  .empty-state { text-align: center; padding: 80px 32px; color: var(--text-tertiary); }
+  .empty-state .empty-icon { font-size: 40px; margin-bottom: 14px; }
+  .empty-state h3 { font-size: 17px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+
+  @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 600px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } .topbar, .hero, .controls, .table-wrap, .cards-grid, .results-info { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-logo">E</div>
+    <div>
+      <div class="topbar-title">Annuaire Presse Guadeloupe 2026</div>
+      <div class="topbar-subtitle">EVO'S AGENCY — Usage interne & clients institutionnels</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="badge-count" id="badge-count">— médias</span>
+    <button class="btn-export" onclick="exportCSV()">⬇ Exporter CSV</button>
+  </div>
+</div>
+
+<div class="hero">
+  <h1>Archipel Guadeloupéen<br>Coordonnées Presse 2026</h1>
+  <p>Base de données complète — Guadeloupe, Marie-Galante, Les Saintes, La Désirade, Saint-Martin, Saint-Barthélemy</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card active" data-type="all" onclick="filterByType('all',this)"><div class="stat-icon">📡</div><div class="stat-num" id="count-all">—</div><div class="stat-label">Total</div></div>
+  <div class="stat-card" data-type="radio" onclick="filterByType('radio',this)"><div class="stat-icon">📻</div><div class="stat-num" id="count-radio">—</div><div class="stat-label">Radios</div></div>
+  <div class="stat-card" data-type="tv" onclick="filterByType('tv',this)"><div class="stat-icon">📺</div><div class="stat-num" id="count-tv">—</div><div class="stat-label">Télévisions</div></div>
+  <div class="stat-card" data-type="presse" onclick="filterByType('presse',this)"><div class="stat-icon">📰</div><div class="stat-num" id="count-presse">—</div><div class="stat-label">Presse écrite</div></div>
+  <div class="stat-card" data-type="web" onclick="filterByType('web',this)"><div class="stat-icon">💻</div><div class="stat-num" id="count-web">—</div><div class="stat-label">Web / Pure players</div></div>
+  <div class="stat-card" data-type="magazine" onclick="filterByType('magazine',this)"><div class="stat-icon">📖</div><div class="stat-num" id="count-magazine">—</div><div class="stat-label">Magazines</div></div>
+  <div class="stat-card" data-type="regie" onclick="filterByType('regie',this)"><div class="stat-icon">📢</div><div class="stat-num" id="count-regie">—</div><div class="stat-label">Régies pub</div></div>
+  <div class="stat-card" data-type="institutionnel" onclick="filterByType('institutionnel',this)"><div class="stat-icon">🏛</div><div class="stat-num" id="count-institutionnel">—</div><div class="stat-label">Institutionnels</div></div>
+</div>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" id="search" placeholder="Rechercher un média, contact, groupe…" oninput="applyFilters()">
+  </div>
+  <select class="filter-select" id="filter-ile" onchange="applyFilters()">
+    <option value="">Toutes les îles</option>
+    <option value="Guadeloupe">Guadeloupe</option>
+    <option value="Saint-Martin">Saint-Martin</option>
+    <option value="Saint-Barthélemy">Saint-Barthélemy</option>
+    <option value="Marie-Galante">Marie-Galante</option>
+    <option value="Les Saintes">Les Saintes</option>
+    <option value="Multi-îles">Multi-îles</option>
+  </select>
+  <select class="filter-select" id="filter-statut" onchange="applyFilters()">
+    <option value="">Tous statuts</option>
+    <option value="Actif">Actif</option>
+    <option value="À vérifier">À vérifier</option>
+    <option value="Inactif">Inactif</option>
+  </select>
+  <select class="filter-select" id="sort-by" onchange="applyFilters()">
+    <option value="nom">Trier par nom</option>
+    <option value="type">Trier par type</option>
+    <option value="ile">Trier par île</option>
+    <option value="statut">Trier par statut</option>
+  </select>
+  <div class="view-toggle">
+    <button class="view-btn active" id="btn-table" onclick="setView('table')">☰ Liste</button>
+    <button class="view-btn" id="btn-cards" onclick="setView('cards')">⊞ Cartes</button>
+  </div>
+</div>
+<div class="results-info" id="results-info"></div>
+
+<div class="table-wrap" id="view-table">
+  <table>
+    <thead>
+      <tr>
+        <th onclick="sortTable('nom')">Nom <span class="sort-icon"></span></th>
+        <th onclick="sortTable('type')">Type <span class="sort-icon"></span></th>
+        <th onclick="sortTable('ile')">Île <span class="sort-icon"></span></th>
+        <th>Fréquence / Canal</th>
+        <th>Téléphone principal</th>
+        <th>Email</th>
+        <th>Site web</th>
+        <th>Groupe</th>
+        <th onclick="sortTable('statut')">Statut <span class="sort-icon"></span></th>
+        <th>Détails</th>
+      </tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+  </table>
+  <div class="empty-state" id="empty-table" style="display:none"><div class="empty-icon">🔎</div><h3>Aucun résultat</h3><p>Modifiez vos filtres ou votre recherche</p></div>
+</div>
+
+<div class="cards-grid" id="view-cards" style="display:none"></div>
+<div class="empty-state" id="empty-cards" style="display:none"><div class="empty-icon">🔎</div><h3>Aucun résultat</h3><p>Modifiez vos filtres ou votre recherche</p></div>
+
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+const MEDIAS = [
+  // ═══════════════ RADIOS GUADELOUPE ═══════════════
+  {nom:"Guadeloupe La 1ère Radio",type:"radio",ile:"Multi-îles",groupe:"France Télévisions / Pôle Outre-mer",frequence:"97.1 / 97.4 / 89.1 / 92.3 / 88.8 / 90.0 / 96.9 FM",adresse:"Morne Bernard Destrellan, BP 180, 97122 Baie-Mahault",tel:"0590 60 96 96",email:"guadeloupe@la1ere.fr",site:"https://la1ere.francetvinfo.fr/guadeloupe",facebook:"https://facebook.com/guadeloupela1ere",instagram:"https://instagram.com/guadeloupela1ere",youtube:"https://youtube.com/c/guadeloupela1ere",directeur:"Djelloul Belghit (Dir. régional)",redac_chef:"Alex Robin",responsable_pub:"FTPO — dcp-outremer@francetv.fr",tel_pub:"05 90 60 96 96",statut:"Actif",siret:"432 766 947 (France Télévisions)",notes:"Service public. PdA ~44.7%. Régie : France TV Publicité Outre-mer (FTPO), 44 rue Becquerel, 97196 Baie-Mahault Cedex"},
+  {nom:"RCI Guadeloupe",type:"radio",ile:"Guadeloupe",groupe:"RCI Group / Groupe Hersant Média",frequence:"98.6 / 100.2 / 100.4 / 106.6 FM",adresse:"Grand Camp La Rocade, BP 40, 97139 Les Abymes",tel:"0590 83 96 96",tel2:"0590 89 44 44 (ligne rouge info)",email:"accueil971@radiocaraibes.com",email_pub:"fabrice@regiecaraibes972.com",tel_pub:"0590 83 39 84 (Régie Caraïbes)",site:"https://rci.fm/guadeloupe",facebook:"https://facebook.com/RCIGUADELOUPE971",directeur:"Jean-Max Philippe Elize (PDG) / Alexandra Elize (DG)",responsable_pub:"Régie Caraïbes N°1",siret:"342 705 050 00038",statut:"Actif",notes:"1ère radio généraliste de Guadeloupe, fondée en 1960. Groupe Hersant / Canal+ International / Hayot / Titeca-Beauport"},
+  {nom:"Trace FM Guadeloupe",type:"radio",ile:"Guadeloupe",groupe:"Trace Media / Imm. France-Antilles",frequence:"92.1 / 94.1 FM",adresse:"Imm. France-Antilles, ZAC Moudong Sud, BP 2241, 97122 Baie-Mahault",tel:"05 90 25 18 94",email:"antenne@trace.fm",email_pub:"j.kijas@media-antilles.fr",tel_pub:"Jose Kijas (Dir. commercial)",site:"https://trace.tv",directeur:"Éq. commerciale : José Kijas, Fabrice Barreaux (0690 73 64 06), José Henry (0690 61 05 42), Sonia Cren (0690 54 84 80)",statut:"Actif",notes:"Leader radio musicale 18-25 ans Antilles-Guyane. Régie = Régie Guadeloupéenne de Publicité"},
+  {nom:"Nostalgie Guadeloupe",type:"radio",ile:"Guadeloupe",groupe:"Groupe 1981 / Caribavenue",frequence:"105.4 / 107.6 FM",adresse:"Imm. France-Antilles, ZAC Moudong Sud, 97122 Baie-Mahault",tel:"0590 28 05 57",tel2:"0690 57 56 54",email_pub:"contact@caribavenue.com",tel_pub:"0690 30 22 14 (Caribavenue Gpe)",site:"https://nostalgie.fr",facebook:"https://facebook.com/RadioNostalgieGuadeloupe",statut:"Actif",notes:"Régie exclusive : Caribavenue (contact@caribavenue.com). Partage la régie avec Chérie FM Antilles"},
+  {nom:"Chérie FM Antilles",type:"radio",ile:"Guadeloupe",groupe:"RCI Group / NRJ Group",frequence:"104.3 FM",adresse:"11 rue des Arts et Métiers, 97200 Fort-de-France (siège franchise)",tel:"0690 57 56 54",email_pub:"contact@caribavenue.com",tel_pub:"0690 30 22 14 (Caribavenue)",site:"https://cheriefmantilles.fr",statut:"Actif",notes:"Franchise NRJ Group. Régie exclusive Caribavenue (partage avec Nostalgie Guadeloupe)"},
+  {nom:"NRJ Antilles / Bel'Radio",type:"radio",ile:"Guadeloupe",groupe:"RCI Group (licence NRJ)",frequence:"100.6/102.6/107.2 FM (NRJ) ; 96.3/106.9 FM (Bel'Radio)",adresse:"Grand Camp La Rocade, 97139 Les Abymes",tel:"0590 83 96 96",email:"contact@rcigroup.fr",site:"https://belradio.fr",statut:"Actif",notes:"Bel'Radio : 14 000 auditeurs/jour, 4.3% PdA Médiamétrie 2022"},
+  {nom:"RFM Guadeloupe",type:"radio",ile:"Guadeloupe",groupe:"SARL Ouest Communication",frequence:"89.3 / 106.2 FM",tel:"0594 32 94 11",site:"https://rfmantilles.fr",directeur:"Jean-Marc de Creny",statut:"Actif"},
+  {nom:"Millenium Radio (ex-Fun Radio)",type:"radio",ile:"Guadeloupe",groupe:"SARL SAPPA",frequence:"96.6 / 103.4 FM",adresse:"Jarry, 97122 Baie-Mahault",tel:"0690 91 92 93",facebook:"https://facebook.com/p/Fun-radio-guadeloupe-commercial-100083378326466",directeur:"Myriam-Philomène Dohm",statut:"Actif"},
+  {nom:"MFM / Madras FM",type:"radio",ile:"Guadeloupe",groupe:"Association Radio Madras Indienne",frequence:"92.7 / 92.9 FM",adresse:"La Baie, 97160 Le Moule",tel:"05 90 23 46 43",siret:"394 181 044 00014",statut:"Actif",notes:"5.4% audience 2025 (20 800 auditeurs/jour). Fondée 1988"},
+  {nom:"Radio Transat",type:"radio",ile:"Multi-îles",groupe:"SARL New Radio Transat",frequence:"91.5/91.7 FM (Gpe) ; 93.7/105.9 FM (SXM) ; 95.5/103.1 FM (SBH) ; 92.4 FM (Mque)",site:"https://radiotransat.fm",email:"contact@radiotransat.fm",email_pub:"jean.christian@radiotransat.fm",tel_pub:"0696 11 35 34 (Gpe/Mque) ; 0690 503 503 (SXM/SBH)",instagram:"https://instagram.com/radiotransat",statut:"Actif",notes:"Régie : RegiDom depuis mai 2025. Studio principal à Marigot SXM"},
+  {nom:"Zouk Newz (ex-Zouk Radio)",type:"radio",ile:"Guadeloupe",frequence:"94.6 FM",adresse:"Kaz Audiovisuelle Man Mothe, Blachon, 97122 Baie-Mahault",tel:"0690 35 97 93",tel_pub:"0590 68 22 00 (régie)",tel2:"0590 47 30 30 (antenne jeux)",site:"https://zouknewz.gp",statut:"Actif",notes:"Anciennement K.Danse FM (1991)"},
+  {nom:"Radio Gayak / Gaïac",type:"radio",ile:"Guadeloupe",groupe:"AGDVPHCE (Ass. loi 1901)",frequence:"99.8 / 104.7 FM",adresse:"6 Galeries Vitaline Boisneuf, BP 260, 97110 Pointe-à-Pitre",tel:"05 90 22 66 81",tel2:"05 90 21 20 60 (antenne)",email:"agdvphce@gmail.com",email_pub:"programmation.gayak.fm@gmail.com",site:"https://radio-gayak.com",siret:"341 247 211 00012",statut:"Actif",notes:"Radio environnement et patrimoine. Fondée 1983. Catégorie A"},
+  {nom:"Radio Vie Meilleure (RVM)",type:"radio",ile:"Guadeloupe",groupe:"Radio chrétienne gospel",frequence:"93.3 FM",adresse:"Morne Boissard, BP 5, 97139 Les Abymes",tel:"0590 82 19 19",tel2:"0690 57 47 90 / 0690 92 02 28",email:"rvm93.3@gmail.com",youtube:"https://youtube.com/@radioviemeilleure-93.3fm-g7",statut:"Actif",notes:"Créée en 1982. Catégorie A"},
+  {nom:"Radyo Tanbou",type:"radio",ile:"Guadeloupe",groupe:"Association ADIG",frequence:"105 FM",adresse:"153 Tour Faidherbe, 97110 Pointe-à-Pitre",tel:"0590 21 66 48",tel2:"09 76 02 66 48 (depuis l'étranger)",email:"kontak@radyotanbou.com",site:"https://radyotanbou.com",statut:"Actif",notes:"Radio indépendantiste en créole. Catégorie A"},
+  {nom:"Radio Haute Tension (RHT)",type:"radio",ile:"Guadeloupe",frequence:"88.1 / 89.8 / 90.8 FM",adresse:"Route de Petit Marquisat, 97130 Capesterre-Belle-Eau",tel:"05 90 25 73 96",tel2:"05 90 38 28 85 (studio Basse-Terre)",email:"contact@rhtguadeloupe.fr",site:"https://rhtguadeloupe.fr",statut:"Actif"},
+  {nom:"Radio Massabielle / RCF",type:"radio",ile:"Multi-îles",groupe:"Diocèse de Guadeloupe / RCF",frequence:"97.8 / 101.8 FM (Gpe) ; 94.3 FM (SXM)",adresse:"Centre Pastoral Siméon Oualli, Raizet, 97139 Les Abymes",tel:"0590 83 25 21",email:"massabielle.fm@gmail.com",siret:"402 174 866 00028",statut:"Actif",notes:"Radio catholique diocésaine, réseau RCF"},
+  {nom:"Radio Souffle de Vie (RSV)",type:"radio",ile:"Guadeloupe",groupe:"Assemblées de Dieu",frequence:"101.4 FM",adresse:"20 Morne Boissard, 97110 Pointe-à-Pitre",tel:"0590 91 31 98",site:"https://rsv-gpe.info",statut:"Actif",notes:"Radio évangélique. Email non publié (tchat en direct uniquement)"},
+  {nom:"Radio Saphir FM",type:"radio",ile:"Guadeloupe",frequence:"89.4 FM",adresse:"Rue Bel-Air, Bourg, 97170 Petit-Bourg",tel:"0590 69 68 06",tel2:"0690 35 22 74 / 0690 68 28 76 (régie/WhatsApp)",email:"radiosaphirfm89.4@gmail.com",site:"https://saphir.fm",facebook:"https://facebook.com/p/Saphir-Fm-894-Guadeloupe-Officiel-100069238045058",statut:"Actif",notes:"Programmation compas/zouk/salsa"},
+  {nom:"Mega FM Guadeloupe",type:"radio",ile:"Guadeloupe",groupe:"Association Mega FM",frequence:"88.9 FM",adresse:"Place René Lucida / Rue Gratien Candace, 97121 Anse-Bertrand",tel:"0590 23 17 11",email:"megafm.direction@gmail.com",site:"https://megafmguadeloupe.com",siret:"437 515 570 00020",statut:"Actif"},
+  {nom:"Radio Karata (RLK)",type:"radio",ile:"Guadeloupe",frequence:"90.6 / 91.0 / 95.7 FM",adresse:"Route de Karata, Saint-Robert, 97123 Baillif",tel:"05 90 81 64 66",tel2:"09 76 02 06 97",site:"https://radiokarata.com",siret:"502 579 246 00013",statut:"Actif",notes:"Email non publié"},
+  {nom:"Radio Basses Internationale (RBI)",type:"radio",ile:"Marie-Galante",frequence:"88.7/90.4/98.2/102.2/103.8 FM",adresse:"Section Les Basses, 97112 Grand-Bourg",tel:"0590 97 70 88",email:"rbi.fm@live.fr",statut:"Actif",notes:"Radio historique de Marie-Galante. Fondée en 1983 (José Navis & Jean Mouda)"},
+  {nom:"Radio Inter S'cool",type:"radio",ile:"Guadeloupe",groupe:"Académie de Guadeloupe / A.M.M.E.",frequence:"99.0 / 106.0 FM",adresse:"LP Ducharmoy, 97120 Saint-Claude",tel:"0590 80 38 87",tel2:"0590 80 38 40 (répondeur/fax)",email:"ris.amme@wanadoo.fr",site:"https://pedagogie.ac-guadeloupe.fr/radio_inter_scool",statut:"Actif",notes:"1ère radio scolaire de l'académie"},
+  // ═══════════════ RADIOS SAINT-MARTIN ═══════════════
+  {nom:"Radio Saint-Martin",type:"radio",ile:"Saint-Martin",groupe:"Cie Des Îles Du Nord De Radiodiffusion",frequence:"101.5 FM",adresse:"Imm. du Port / Marina Fort Louis, Marigot, 97150",tel:"0590 87 74 84",email:"radiosxm@gmail.com",directeur:"François Hunt (depuis 34+ ans)",statut:"Actif"},
+  {nom:"SOS Radio Saint-Martin",type:"radio",ile:"Saint-Martin",frequence:"95.9 FM",adresse:"197 rue de Hollande, Marigot 97150",tel:"0590 51 02 82",tel2:"0590 51 00 45 / 0690 22 57 95 (WhatsApp)",email:"sosradio95.9@gmail.com",email_pub:"sosradio95.9@hotmail.fr",facebook:"https://facebook.com/people/My-Sos-radio-959-fm-sxm/61550771287319",statut:"Actif"},
+  {nom:"Youth Radio SXM",type:"radio",ile:"Saint-Martin",frequence:"92.5 FM",adresse:"14 Rue Antoine Lake, Concordia, 97150",tel:"0590 52 22 31",tel2:"0690 57 73 88",email:"info@925yrsxm.com",email_pub:"yr92.5fmsxm@gmail.com",site:"https://925yrsxm.com",facebook:"https://facebook.com/Youthradio925FM",statut:"Actif",notes:"Lancée en mars 2004"},
+  {nom:"Laser 101 (Sint Maarten)",type:"radio",ile:"Saint-Martin",groupe:"Philipsburg Broadcasting N.V.",frequence:"101.1 FM",adresse:"106 A.T. Illidge Road, Suite 2, Philipsburg, Sint Maarten",tel:"+1 721 543-2200",email:"request@laser101.fm",email_pub:"marketing@philbroad.com",statut:"Actif",notes:"Impact bi-insulaire côté hollandais"},
+  {nom:"PJD2 Radio (Voice of St. Maarten)",type:"radio",ile:"Saint-Martin",frequence:"102.7 FM",adresse:"Philipsburg, Sint Maarten",statut:"Actif",notes:"Radio publique côté hollandais"},
+  // ═══════════════ RADIOS SAINT-BARTH ═══════════════
+  {nom:"Radio Saint-Barth",type:"radio",ile:"Saint-Barthélemy",groupe:"WAVECOM-FWI / ArtWaveMedia",frequence:"98.7 / 103.7 FM (SBH) ; 100.7 FM (SXM)",adresse:"BP 1113, 97014 Saint-Barthélemy Cedex",tel:"0590 27 74 74",tel2:"0690 57 56 54 (direction)",email:"contact@radiostbarth.com",email_pub:"victoria@artwavemedia.com",tel_pub:"0690 18 95 84 (Victoria, régie)",site:"https://radiostbarth.com",siret:"414 876 862",statut:"Actif"},
+  {nom:"Tropik FM Saint-Barth",type:"radio",ile:"Saint-Barthélemy",frequence:"97.5 / 104.9 FM (SBH) ; 104.7 FM (SXM)",adresse:"Villa Azur, Merlette, 97133 Saint-Barthélemy",tel:"0590 87 13 68",tel2:"0690 85 53 33 (commercial)",email:"tropikfm@gmail.com",site:"https://tropikfm.com",statut:"Actif"},
+  // ═══════════════ TÉLÉVISIONS ═══════════════
+  {nom:"Guadeloupe La 1ère TV",type:"tv",ile:"Multi-îles",groupe:"France Télévisions",frequence:"Canal TNT 1",adresse:"Morne Bernard Destrellan, BP 180, 97122 Baie-Mahault",tel:"0590 60 96 96",email:"guadeloupe@la1ere.fr",email_pub:"dcp-outremer@francetv.fr",tel_pub:"FTPO — 0590 60 96 96",site:"https://la1ere.francetvinfo.fr/guadeloupe",facebook:"https://facebook.com/guadeloupela1ere",youtube:"https://youtube.com/c/guadeloupela1ere",directeur:"Djelloul Belghit",redac_chef:"Alex Robin",responsable_pub:"FTPO, 44 rue Becquerel, 97196 Baie-Mahault Cedex",siret:"432 766 947",statut:"Actif",notes:"PdA ~44.7% — leader TV Guadeloupe"},
+  {nom:"Canal 10 Guadeloupe",type:"tv",ile:"Guadeloupe",groupe:"SARL Canal 10 (indépendante)",frequence:"Canal TNT 4",adresse:"Zone Industrielle Jarry, 21 bd Marquisat de Houelbourg, 97122 Baie-Mahault",tel:"0590 26 73 03",tel2:"0590 26 61 44 / 0590 32 47 95 / 0590 03 40 83",email:"contact@canal10-tv.com",site:"https://canal10.gp",facebook:"https://facebook.com/Canal10gp",youtube:"https://youtube.com/@canal10c10fm",directeur:"Liza Rodriguez (gérante & dir. publication)",siret:"419 269 741",statut:"Actif",notes:"355 000 abonnés Facebook. Talk-show ZCL News. Régie pub : passer par standard (aucun email dédié publié)"},
+  {nom:"ETV Global",type:"tv",ile:"Guadeloupe",groupe:"SAS ETV GLOBAL",frequence:"Canal TNT 11 / Canal+ Caraïbes canal 24 / Orange canal 406 / Free canal 916",adresse:"141 Impasse Augustin Fresnel, 97122 Baie-Mahault (siège) / 2 Rue Amédée Barbotteau, Imm. La City, Jarry (studios)",tel:"0590 58 06 22",tel2:"0590 57 04 48 (rédaction) / 0590 53 01 34 / 0690 31 91 73 (WhatsApp)",site:"https://etv.gp",youtube:"https://youtube.com/channel/UC6ANXSTutEhPP21LJrBxokw",directeur:"Jean-Yves Frixon (président)",siret:"792 525 867 00026",statut:"Actif",notes:"⚠️ Aucun email direct publié — formulaire sur etv.gp/contact. ATTENTION : commercial@etv.fr = école métropolitaine, NE PAS utiliser. Diffusion métropole depuis nov. 2024"},
+  {nom:"IO TV (Saint-Martin)",type:"tv",ile:"Saint-Martin",groupe:"Nozin Production",adresse:"8 rue St James, Marigot, 97150 Saint-Martin",tel:"0590 29 34 64",tel2:"0690 34 34 64 (direction)",email:"redaction@iotv.fr",email_pub:"l.lagoutte@iotv.fr",site:"https://iotv.fr",facebook:"https://facebook.com/iotvofficiel",directeur:"Loïc Lagoutte / Laetitia Gentil (cofondateurs)",statut:"Actif",notes:"Seule TV locale de Saint-Martin. Autorisation CSA depuis fév. 2015. Canal+ Caraïbes inclus"},
+  {nom:"Canal+ Antilles-Guyane",type:"tv",ile:"Guadeloupe",groupe:"CANAL+ ANTILLES SAS",adresse:"Imm. Canal Media, ZAC de Moudong Centre, 97122 Baie-Mahault (siège depuis 01/09/2023)",tel:"0590 38 09 00",tel2:"0590 87 88 89 (SAV lun-ven 8h-18h)",email:"serviceclient@canal-caraibes.com",email_pub:"regiepub@canal-plus.com (CANAL+ Brand Solutions)",site:"https://canalplus-internet.com",siret:"388 543 126",directeur:"Jacques Du Puy (président)",statut:"Actif",notes:"Siège transféré Martinique → Baie-Mahault le 01/09/2023. Régie pub locale : Caribavenue"},
+  {nom:"Guadeloupe 4 TV",type:"tv",ile:"Guadeloupe",adresse:"141 Impasse Augustin Fresnel, 97122 Baie-Mahault",tel:"0690 83 35 02",site:"https://guadeloupe4-tv.com",youtube:"https://youtube.com/channel/UCdJ0QcU_AVWKnJYQCBgSLdg",statut:"À vérifier",notes:"Aucun email public. Deux SIRET associés (82223492800015 et 94397109300019)"},
+  // ═══════════════ PRESSE ÉCRITE ═══════════════
+  {nom:"France-Antilles Guadeloupe",type:"presse",ile:"Guadeloupe",groupe:"SAS Presse Antilles Guyane / NJJ Holding (Xavier Niel)",adresse:"ZAC Moudong Sud, BP 2241, 97122 Baie-Mahault",tel:"05 90 25 18 88",tel2:"05 90 25 18 89 (abonnements)",email:"redaction@franceantilles.fr",email_pub:"infos@franceantilles.fr",site:"https://guadeloupe.franceantilles.fr",facebook:"https://facebook.com/franceantillesgpe",directeur:"Béatrice Cléon (dir. publication)",redac_chef:"Nathalie Dinane (n.dinane@agmedias.fr)",responsable_pub:"SNC Régie France-Antilles Guadeloupe (passer par standard)",statut:"Actif",notes:"Seul quotidien de Guadeloupe (L-V). Relancé 17/06/2020 après liquidation jan. 2020. Prix : 1,92 €"},
+  {nom:"Nouvelles Étincelles",type:"presse",ile:"Guadeloupe",groupe:"Parti Communiste Guadeloupéen",adresse:"119 rue Vatable, 97169 Pointe-à-Pitre Cedex",tel:"05 90 91 00 85",email:"nouvelles-etincelles@wanadoo.fr",facebook:"https://facebook.com/nouvellesetincelles",directeur:"Christian Céleste",statut:"Actif",notes:"Hebdomadaire du jeudi. 1000ème numéro nov. 2022. Doyen de la presse guadeloupéenne"},
+  {nom:"Nouvelles Semaine",type:"presse",ile:"Guadeloupe",groupe:"SARL Nouvelles Editions Caribéennes",adresse:"Imm. Arlook, 947 rue Henri Becquerel, 97122 Baie-Mahault",tel:"05 90 38 20 30",email:"administration@nouvellessemaine.fr",siret:"521 070 086",directeur:"Jacques Dancale (REC)",statut:"Actif",notes:"Hebdomadaire du vendredi. Fondé 8 avril 2010. Habilité annonces légales"},
+  {nom:"Le Progrès Social",type:"presse",ile:"Guadeloupe",groupe:"SARL Le Progrès Social Editions",adresse:"37 rue du Dr Pitat, 97102 Basse-Terre Cedex",tel:"05 90 81 24 25",siret:"494 005 416",directeur:"Jean-Claude Rodes",statut:"Actif",notes:"Fondé 1957. Habilité annonces légales. Aucun email officiel ni site web"},
+  {nom:"Le Courrier de Guadeloupe",type:"presse",ile:"Guadeloupe",groupe:"SARL Guadeloupe Plus",adresse:"Imm. Acérola, angle rues Gothland et Jasor, ZI Jarry, 97122 Baie-Mahault",tel:"05 90 60 11 84",tel2:"0690 13 10 90 (WhatsApp)",email:"info@lcg.gp",email_pub:"ajl@lcg.gp (annonces légales)",site:"https://lecourrierdeguadeloupe.com",directeur:"Pierre-Édouard Picord",redac_chef:"Célia Albéri-Picord",statut:"Actif",notes:"Hebdomadaire du vendredi. Fondé 2012. Habilité annonces légales"},
+  {nom:"Le Probant",type:"presse",ile:"Guadeloupe",groupe:"ALFA EDITIONS SARL",adresse:"Tour Massabielle, rue Massabielle, 97110 Pointe-à-Pitre",tel:"05 90 22 24 39",email:"contact@leprobant.fr",site:"https://leprobant.fr",facebook:"https://facebook.com/Le-Probant-2279061369035020",directeur:"Florence Moulin",statut:"Actif",notes:"Hebdomadaire juridique, ~950 ex/sem. Habilité annonces légales"},
+  {nom:"Faxinfo (Saint-Martin)",type:"presse",ile:"Saint-Martin",groupe:"EURL Faxinfo Norinfo",adresse:"4 ZA Bellevue, 97150 Saint-Martin",tel:"0590 29 22 22",email:"faxinfo@dauphintelecom.fr",site:"https://faxinfo.fr",directeur:"Alain Haillant (dir. publication)",redac_chef:"Virginie Geens — 0690 88 00 41",responsable_pub:"Patricia (commercial Marigot) — 0690 88 00 92 / commercial.faxinfo2@dauphintelecom.fr",siret:"422 948 885 00021",statut:"Actif",notes:"Quotidien Saint-Martin. Fondé 1993. Commerciale côté hollandais : Amélie 0690 51 06 63"},
+  {nom:"Le Pélican (Saint-Martin)",type:"presse",ile:"Saint-Martin",groupe:"Pélican Messager / Alliance Presse",adresse:"2-3 Centre d'Affaires Llobrégat, Concordia 97150",tel:"0590 52 21 45",email:"accueil.lepelican@gmail.com",email_pub:"florence.gurrieri@lepelican-journal.com",facebook:"https://facebook.com/lepelicansxm",youtube:"https://youtube.com/@lepelican-journalsxm",directeur:"Florence Gurrieri",redac_chef:"Karim Rosaz",statut:"Actif",notes:"Quotidien depuis 2004. 49 000 abonnés Facebook. Habilité annonces légales"},
+  {nom:"Le 97150 (Saint-Martin)",type:"presse",ile:"Saint-Martin",groupe:"Agence Empreinte SXM SARL",adresse:"4 ZAC de Bellevue, 97150",tel:"0590 27 74 61",site:"https://le97150.fr",statut:"Actif",notes:"Bi-hebdomadaire mar/ven. Publie aussi Voilà Magazine"},
+  {nom:"The Daily Herald (Sint Maarten)",type:"presse",ile:"Saint-Martin",adresse:"Bush Road #22, P.O. Box 828, Philipsburg, Sint Maarten",tel:"+1 721 542-5253",email:"advertising@thedailyherald.com",site:"https://thedailyherald.sx",statut:"Actif",notes:"Quotidien anglophone bi-insulaire de référence. 30 000 abonnés Facebook"},
+  {nom:"Journal de Saint-Barth (JSB)",type:"presse",ile:"Saint-Barthélemy",groupe:"SARL Société de Presse Antillaise",adresse:"Les Mangliers, Saint-Jean, BP 602, 97098 Saint-Barthélemy Cedex",tel:"05 90 27 65 19",email:"contact@journaldesaintbarth.com",email_pub:"avigaeljsb@wanadoo.fr (annonces légales)",site:"https://journaldesaintbarth.com",directeur:"Avigaël Haddad",redac_chef:"Thomas Fetrot",siret:"400 718 158",statut:"Actif",notes:"Hebdomadaire gratuit du jeudi depuis 21/06/1991. ISSN 1254-0110. 26 156 abonnés FB"},
+  {nom:"Le 97133 (Saint-Barth)",type:"presse",ile:"Saint-Barthélemy",groupe:"Titeditions SAS",adresse:"BP 191, 97133 Saint-Barthélemy",tel:"0690 72 73 80",email:"info@le97133.com",email_pub:"anita@titeditions.fr",site:"https://le97133.com",facebook:"https://facebook.com/97133.StBarth",directeur:"Marine Jullien (fondatrice)",statut:"Actif",notes:"Hebdomadaire gratuit vendredi, 2 500 ex. ISSN 2496-0241. RCS Basse-Terre 525 357 125"},
+  {nom:"Le News St Barth",type:"presse",ile:"Saint-Barthélemy",groupe:"EDITCOM / SBH NEWS SARL",adresse:"BP 636, Gustavia, 97133 Saint-Barthélemy",tel:"05 90 87 92 39",tel2:"0690 55 90 85 (commercial)",email:"lenews@theconcierge.fr",email_pub:"b.farenc@gmail.com",site:"https://news-sbh.com",directeur:"Alex Pequegnot (gérant)",siret:"419 884 218",statut:"Actif",notes:"Quotidien gratuit bilingue FR/EN. 17 093 abonnés Facebook. Application iOS"},
+  // ═══════════════ WEB / PURE PLAYERS ═══════════════
+  {nom:"Guadeloupe La 1ère (web)",type:"web",ile:"Guadeloupe",groupe:"France Télévisions",site:"https://la1ere.francetvinfo.fr/guadeloupe",email:"guadeloupe@la1ere.fr",redac_chef:"Alex Robin (antenne) / Jean-Claude Samyde (numérique)",statut:"Actif",notes:"Application mobile disponible"},
+  {nom:"France-Antilles.fr",type:"web",ile:"Guadeloupe",groupe:"SAS Presse Antilles Guyane / NJJ",site:"https://guadeloupe.franceantilles.fr",email:"redaction@franceantilles.fr",statut:"Actif",notes:"Application mobile FA Gpe Journal (50 000+ téléchargements)"},
+  {nom:"RCI.fm Guadeloupe",type:"web",ile:"Guadeloupe",groupe:"RCI Group",site:"https://rci.fm/guadeloupe",email:"accueil971@radiocaraibes.com",statut:"Actif",notes:"SPEL — habilité annonces légales"},
+  {nom:"Caraïb Créole News (CCN)",type:"web",ile:"Multi-îles",groupe:"CARIB CORPORATE NETWORK SAS",adresse:"Tour Faid'herbe 4, 81 Résidence Des Isles, 97110 Pointe-à-Pitre",site:"https://caraibcreolenews.com",facebook:"https://facebook.com/caraibcreolenews",directeur:"Danick Marie Ambroise Zandronis",siret:"831 280 995",statut:"Actif",notes:"⚠️ Aucun téléphone ni email public sur le site. Contact uniquement via formulaire web"},
+  {nom:"Karib'Info",type:"web",ile:"Guadeloupe",adresse:"25 rue du Général Rhuillier, 97110 Pointe-à-Pitre",site:"https://karibinfo.com",directeur:"André-Jean Vidal",siret:"889 932 828 00011",statut:"Inactif",notes:"⚠️ SAS déclarée INACTIVE depuis le 04/04/2024"},
+  {nom:"Bondamanjak",type:"web",ile:"Multi-îles",adresse:"Fort-de-France (ancrage martiniquais)",site:"https://bondamanjak.com",tel:"+33 7 68 44 09 50",email:"onnefait@gmail.com",directeur:"Gilles Dégras",statut:"À vérifier",notes:"Condamné pour diffamation le 03/05/2022 (TJ Fort-de-France). Fondé en décembre 2005"},
+  {nom:"Outremers360",type:"web",ile:"Multi-îles",groupe:"SAS Outremers360 (RCS Paris 799 454 277)",adresse:"23 rue du départ, Boîte 37, 75014 Paris",site:"https://outremers360.com",email:"contact360@outremers360.com",directeur:"Marie-Christine Ponamalé (dir. publication depuis 2022)",statut:"Actif",notes:"⚠️ AUCUN téléphone publié. Ignorer le '01 23 45 67 89' (placeholder factice). Fondateur Luc Laventure décédé le 06/03/2022"},
+  {nom:"Soualiga Post (Saint-Martin)",type:"web",ile:"Saint-Martin",groupe:"SAS SOUALIGA EDITIONS",adresse:"Les Jardins de l'Indigo Lot 7, Mont Vernon 1, 97150 Saint-Martin",tel:"0590 51 13 73",tel2:"0690 25 77 22",email:"soualigapost@gmail.com",email_pub:"egasnet.post@gmail.com",site:"https://soualigapost.com",directeur:"Estelle Gasnet",siret:"812 809 259",statut:"Actif",notes:"Bilingue FR/EN. CPPAP 1126 Y 94769. ISSN 2431-613X. Habilité annonces légales"},
+  {nom:"SMN-News (Saint-Martin)",type:"web",ile:"Saint-Martin",adresse:"Quartier d'Orléans, Saint-Martin",tel:"+1 721 587-2595 (côté NL)",tel2:"0690 18 25 95 (côté FR)",email:"info@smn-news.com",email_pub:"bibi_shaw@hotmail.com (fondatrice Judith Roumou)",site:"https://smn-news.com",facebook:"https://facebook.com/stmartinnewsnetwork",statut:"Actif",notes:"St. Martin News Network — 65 000 abonnés Facebook"},
+  {nom:"SXMinfo.fr",type:"web",ile:"Saint-Martin",site:"https://sxminfo.fr",statut:"Actif",notes:"Média numérique gratuit Saint-Martin"},
+  {nom:"Antilles Media",type:"web",ile:"Guadeloupe",groupe:"SAS Antilles Media",adresse:"Route de Boisvin, Section Mahé, 97139 Les Abymes",tel:"0590 48 12 12",email:"contact@antillesmedia.com",site:"https://antillesmedia.com",directeur:"David Moueza",siret:"820 244 168 00010",facebook:"https://facebook.com/antillesmedia",statut:"Actif",notes:"Fondé 2008. 16 782 likes Facebook"},
+  {nom:"Kariculture",type:"web",ile:"Multi-îles",site:"https://kariculture.net",directeur:"Évelyne Chaville",statut:"Actif",notes:"⚠️ Aucun téléphone ni email public. Contact uniquement via formulaire kariculture.net/contact ou DM réseaux sociaux. Fondé 14/09/2016"},
+  // ═══════════════ MAGAZINES ═══════════════
+  {nom:"KaruMag / EWAG",type:"magazine",ile:"Guadeloupe",groupe:"EWAG Editions",adresse:"Rue H. Becquerel, BP 2174, 97195 Jarry Cedex",tel:"0590 41 91 33",tel2:"0590 41 91 49 (commercial)",email:"contact@ewag.fr",email_pub:"contact@ewag.fr",site:"https://ewag.fr",directeur:"Laurent Nesty",redac_chef:"Mathieu Rached / Floriane Jean-Gilles",responsable_pub:"Aurélie Bancet 0690 37 54 82 / Luciano Sainte-Rose 0696 07 62 64",statut:"Actif",notes:"Bimestriel gratuit, 25 000 ex. Groupe édite aussi MadinMag, GuyaMag, Soualimag"},
+  {nom:"Créola",type:"magazine",ile:"Guadeloupe",groupe:"SAS Presse Antilles Guyane / NJJ",frequence:"Trimestriel gratuit",adresse:"Tour Lumina, 1 rue Loulou Boislaville, 97200 Fort-de-France",tel:"0590 25 18 88",email:"infos@franceantilles.fr",instagram:"https://instagram.com/creolamag",directeur:"Anthony Maarek (dir. publication)",redac_chef:"Julie Clerc",statut:"Actif",notes:"N°17 déc. 2025. 22 000 abonnés Instagram"},
+  {nom:"AutoGraf / 100% Esprit Auto",type:"magazine",ile:"Guadeloupe",groupe:"One4All Média / RCP Média",adresse:"39 Résidence Les Palétuviers, Moudong Sud, Baie-Mahault",email:"contact@one4allmedia.fr",email_pub:"Pub@100pour100esprit.com",site:"https://100pour100esprit.com",directeur:"Éric Gruszka",statut:"Actif",notes:"Bimestriel, 20 000 ex./département. Régie exclusive RCP MEDIA"},
+  {nom:"Le Ti Marie-Galantais",type:"magazine",ile:"Marie-Galante",groupe:"Association loi 1901",frequence:"Mensuel gratuit, 500 ex. + 1 300 abonnés email",site:"https://marie-galantais.net",email:"timag@marie-galante.net",email_pub:"live@marie-galante.net",statut:"Actif",notes:"ISSN 2647-154X. Aucun téléphone publié. Projet webTV TEVEKA lié"},
+  {nom:"Saint-Barth Magazine",type:"magazine",ile:"Saint-Barthélemy",groupe:"EURL ST BARTH MAGAZINE",adresse:"Gustavia, BP 73, 97095 Saint-Barthélemy",tel:"0690 67 11 88",email:"contact@stbarthmagazine.com",email_pub:"abb@stbarthmagazine.com (rédaction / partenariats)",directeur:"Miguel Berry (0690 67 11 88 / berrymiguel@hotmail.com)",responsable_pub:"Emmanuelle Watrin 0690 27 12 19 (emmalawate@gmail.com)",siret:"350 994 570",statut:"Actif",notes:"Mensuel depuis 1990. ISSN 1151-3373"},
+  {nom:"Tropical St-Barth / ABL Éditions",type:"magazine",ile:"Saint-Barthélemy",groupe:"ABL Éditions",adresse:"Imm. Courtois n°4, Marigot, BP 1124, 97015 Saint-Barthélemy Cedex",tel:"0590 29 61 47",tel2:"0690 50 28 36",email:"contact@abledition.com",directeur:"Jean-Jacques Rigaud",statut:"Actif",notes:"Annuel 'Art de Vivre' haut de gamme. 35ème édition 2026. Partenariat CTTSB"},
+  {nom:"Harbour Magazine Saint-Barth",type:"magazine",ile:"Multi-îles",groupe:"RC Éditions",adresse:"BP 686, Gustavia, 97133 Saint-Barthélemy",tel:"0590 29 87 31",email:"harbour@magazineharbour.com",statut:"Actif",notes:"Annuel yachting/luxe. Édition SBH + SXM"},
+  {nom:"Destination Guadeloupe",type:"magazine",ile:"Guadeloupe",site:"https://destination-guadeloupe.com",statut:"À vérifier",notes:"Guide actif, dernier N° papier N°77 mars 2020 (suspension post-Covid)"},
+  // ═══════════════ RÉGIES PUBLICITAIRES ═══════════════
+  {nom:"Régie Caraïbes",type:"regie",ile:"Guadeloupe",adresse:"ZA Grand Camp, 97139 Les Abymes",tel:"0590 83 39 84",email:"fabrice@regiecaraibes972.com",statut:"Actif",notes:"Régie de RCI, NRJ Antilles, Bel'Radio + digital"},
+  {nom:"Caribavenue",type:"regie",ile:"Multi-îles",tel:"0690 30 22 14 (Guadeloupe)",tel2:"+596 696 84 23 03 (Martinique)",email:"contact@caribavenue.com",statut:"Actif",notes:"Régie exclusive Nostalgie Guadeloupe + Chérie FM Antilles"},
+  {nom:"France Télévisions Publicité Outre-mer (FTPO)",type:"regie",ile:"Guadeloupe",adresse:"44 rue Becquerel, BP 2213, 97196 Baie-Mahault Cedex",email:"dcp-outremer@francetv.fr",statut:"Actif",notes:"Régie officielle Guadeloupe La 1ère TV et Radio"},
+  {nom:"RegiDom",type:"regie",ile:"Multi-îles",adresse:"Imm. California, Moudong Sud, ZI Jarry, 97122 Baie-Mahault",tel:"0590 69 81 81",email:"contact@regidom.fr",directeur:"Benjamin De Reynal",statut:"Actif",notes:"Issue du rachat de CARITEL. Régie exclusive Radio Transat depuis mai 2025. NON liée à France-Antilles"},
+  {nom:"RCP Média",type:"regie",ile:"Guadeloupe",adresse:"51 rue Henri Becquerel, ZI Jarry, 97122 Baie-Mahault",tel:"+33 3 90 22 93 30",email:"contact@rcpmedia.fr",siret:"820 533 743",statut:"Actif",notes:"Régie AutoGraf, Magazine Séniors, Figaro Nautisme, Bloc Marine, Kannaval Rivé"},
+  {nom:"Affichage CLG",type:"regie",ile:"Guadeloupe",adresse:"44 Lieu-dit Dugazon de Bourgogne, 97139 Les Abymes",tel:"05 90 48 98 51",siret:"329 107 726",statut:"Actif",notes:"Leader affichage 4x3/8m²/12m². 105 faces. Aucun email public"},
+  {nom:"Smart Play Antilles",type:"regie",ile:"Multi-îles",adresse:"Rue Théodore Edison, ZI Jarry, 97122 Baie-Mahault",tel:"0590 24 63 91",tel2:"0690 42 90 32",email:"contact@smartplay.fr",directeur:"Johann Chanlot (gérant)",siret:"515 385 607",statut:"Actif",notes:"1er réseau covering bus Guadeloupe, Martinique, Guyane, Saint-Martin. 250 bus"},
+  {nom:"S2Média Caraïbes",type:"regie",ile:"Multi-îles",adresse:"97190 Le Gosier (sur RDV) / 2 Avenue Joffre, 57000 Metz (siège)",tel:"06 52 04 23 88",tel2:"03 87 18 98 96 (siège Metz)",email:"contact@s2media-caraibes.com",email_pub:"contact@s2media.fr",directeur:"Alexandre Flahaut (président)",siret:"894 152 362",statut:"Actif",notes:"Raison sociale : MANDALORIAN SAS. 25 panneaux 4x3 + 150 écrans numériques"},
+  // ═══════════════ INSTITUTIONNELS ═══════════════
+  {nom:"Région Guadeloupe",type:"institutionnel",ile:"Guadeloupe",adresse:"Avenue Paul Lacave, Petit-Paris, 97100 Basse-Terre",tel:"05 90 80 40 40",tel2:"05 90 80 40 03 (secrétariat président)",email:"communication@regionguadeloupe.fr",site:"https://regionguadeloupe.fr",directeur:"Ary Chalus (Président) / Jean-Louis Boucard (DGS)",statut:"Actif",notes:"Magazine Archipel d'Avenir. Portails : lesilesdeguadeloupe.com, KaruData, Mémorial ACTe"},
+  {nom:"Département de la Guadeloupe",type:"institutionnel",ile:"Guadeloupe",adresse:"Bd du Gouverneur Félix Eboué, 97109 Basse-Terre Cedex",tel:"05 90 99 77 77",email:"info@cg971.fr",site:"https://cg971.fr",facebook:"https://facebook.com/CD971",directeur:"Guy Losbar (Président depuis juil. 2021)",statut:"Actif",notes:"24 000 likes Facebook. Plateforme diaspora GeeN (geen.gp)"},
+  {nom:"CCI des Îles de Guadeloupe",type:"institutionnel",ile:"Guadeloupe",adresse:"Rue Félix Eboué, 97110 Pointe-à-Pitre",tel:"05 90 93 76 00",tel2:"05 90 99 44 44 (antenne Basse-Terre)",email:"contact@guadeloupe.cci.fr",email_pub:"a.rinaldo@guadeloupe.cci.fr",site:"https://guadeloupe.cci.fr",directeur:"Aurélie Rinaldo (Resp. communication — 05 90 93 77 33)",statut:"Actif",notes:"Magazine CCI IG Magazine. École des Influenceurs lancée nov. 2025 (60+ influenceurs recensés)"},
+  {nom:"Collectivité de Saint-Martin",type:"institutionnel",ile:"Saint-Martin",adresse:"Rue de l'Hôtel de Ville, Marigot 97150",tel:"0590 87 50 04",email:"nathalie.longato@com-saint-martin.fr",tel2:"0590 29 56 60 (ligne directe communication)",site:"https://comstmartin.fr",facebook:"https://facebook.com/collectivitedesaintmartin",directeur:"Louis Mussington (Président) / Nathalie Longato-Rey (Dir. communication)",statut:"Actif",notes:"25 000 J'aime Facebook. Service Protocole : Emilie Richardson (emilie.richardson@com-saint-martin.fr)"},
+  {nom:"Collectivité de Saint-Barthélemy",type:"institutionnel",ile:"Saint-Barthélemy",adresse:"Hôtel de la Collectivité, La Pointe-Gustavia, 4 rue Pitea, BP 113, 97133 Saint-Barthélemy",tel:"05 90 29 80 40",email:"contact@comstbarth.fr",site:"https://comstbarth.fr",directeur:"Xavier Lédée (Président du Conseil territorial)",statut:"Actif",notes:"Direction communication non identifiée publiquement"},
+  {nom:"CTIG — Comité du Tourisme des Îles de Guadeloupe",type:"institutionnel",ile:"Guadeloupe",adresse:"5 square de la Banque, BP 555, 97166 Pointe-à-Pitre Cedex",tel:"05 90 82 09 30",email:"info@lesilesdeguadeloupe.com",email_pub:"communication@lesilesdeguadeloupe.com",site:"https://lesilesdeguadeloupe.com",directeur:"Alexandra Jacoby-Koaly (Resp. communication/marketing)",responsable_pub:"Antenne Paris : Maïté Marie-Antoinette — 8-10 Rue Buffault, 75009 Paris — +33 1 40 62 99 07",statut:"Actif",notes:"EPIC créé 2018. 42 salariés. Application Hello-Guadeloupe (2025)"},
+  {nom:"Parc National de la Guadeloupe",type:"institutionnel",ile:"Guadeloupe",adresse:"Montéran, 97120 Saint-Claude",tel:"05 90 41 55 55",tel2:"05 90 80 86 02 (président CA)",email:"contact@guadeloupe-parcnational.fr",site:"https://guadeloupe-parcnational.fr",directeur:"Harry Ozier-Lafontaine (directeur) / Ferdy Louisy (président CA)",redac_chef:"Laure Gerion (Dép. Communication/Accueil/Pédagogie)",statut:"Actif"},
+  {nom:"CTTSB — Comité du Tourisme de Saint-Barthélemy",type:"institutionnel",ile:"Saint-Barthélemy",adresse:"Quai du Général de Gaulle / 10 rue de France, Gustavia, 97133",tel:"05 90 27 87 27",email:"info@saintbarth-tourisme.com",site:"https://saintbarthstars.com",statut:"Actif",notes:"Partenariat éditorial avec Tropical Magazine"}
+];
+
+// ═══ STATE ═══
+let activeType = 'all';
+let currentSort = {col:'nom',dir:'asc'};
+let currentView = 'table';
+let filtered = [];
+
+function init() {
+  updateCounts();
+  applyFilters();
+}
+
+function updateCounts() {
+  const types = ['radio','tv','presse','web','magazine','regie','institutionnel'];
+  document.getElementById('count-all').textContent = MEDIAS.length;
+  types.forEach(t => {
+    document.getElementById('count-'+t).textContent = MEDIAS.filter(m => m.type === t).length;
+  });
+}
+
+function filterByType(type, el) {
+  activeType = type;
+  document.querySelectorAll('.stat-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  const ile = document.getElementById('filter-ile').value;
+  const statut = document.getElementById('filter-statut').value;
+  const sortBy = document.getElementById('sort-by').value;
+
+  filtered = MEDIAS.filter(m => {
+    if (activeType !== 'all' && m.type !== activeType) return false;
+    if (ile && m.ile !== ile) return false;
+    if (statut && m.statut !== statut) return false;
+    if (q) {
+      const hay = Object.values(m).filter(Boolean).join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  filtered.sort((a, b) => {
+    const va = (a[sortBy] || a.nom || '').toLowerCase();
+    const vb = (b[sortBy] || b.nom || '').toLowerCase();
+    const cmp = va < vb ? -1 : va > vb ? 1 : 0;
+    return currentSort.dir === 'desc' ? -cmp : cmp;
+  });
+
+  document.getElementById('badge-count').textContent = filtered.length + ' médias';
+  document.getElementById('results-info').textContent = filtered.length + ' résultat(s) sur ' + MEDIAS.length + ' médias répertoriés';
+
+  if (currentView === 'table') renderTable();
+  else renderCards();
+}
+
+const TYPE_ICONS = {radio:'📻',tv:'📺',presse:'📰',web:'💻',magazine:'📖',regie:'📢',institutionnel:'🏛'};
+const TYPE_BG = {radio:'#fff3e8',tv:'#e8f1fc',presse:'#fdeef0',web:'#f0ebfc',magazine:'#e5f5f5',regie:'#e8f5eb',institutionnel:'#ede8f5'};
+
+function typeLabel(t) {
+  return {radio:'📻 Radio',tv:'📺 TV',presse:'📰 Presse',web:'💻 Web',magazine:'📖 Magazine',regie:'📢 Régie',institutionnel:'🏛 Institutionnel'}[t] || t;
+}
+
+function statusClass(s) {
+  return s === 'Actif' ? 'active' : s === 'Inactif' ? 'inactive' : 'verify';
+}
+
+// ═══ TABLE ═══
+function renderTable() {
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = '';
+  const empty = document.getElementById('empty-table');
+  if (!filtered.length) { empty.style.display='block'; return; }
+  empty.style.display='none';
+  filtered.forEach((m, i) => {
+    const tr = document.createElement('tr');
+    tr.onclick = () => openModal(i);
+    tr.innerHTML = `
+      <td><div class="td-name">${m.nom}</div>${m.groupe ? `<div class="td-sub">${m.groupe}</div>` : ''}</td>
+      <td><span class="type-badge type-${m.type}">${typeLabel(m.type)}</span></td>
+      <td><span class="isle-badge">${m.ile}</span></td>
+      <td style="font-size:11px;color:var(--text-secondary);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.frequence||'—'}</td>
+      <td class="contact-cell">${m.tel ? `<a href="tel:${m.tel.replace(/\s/g,'')}">${m.tel}</a>` : '—'}</td>
+      <td class="contact-cell">${m.email ? `<a href="mailto:${m.email}">${m.email}</a>` : '—'}</td>
+      <td class="contact-cell">${m.site ? `<a href="${m.site}" target="_blank">${m.site.replace(/https?:\/\//,'')}</a>` : '—'}</td>
+      <td style="font-size:11px;color:var(--text-secondary);max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${m.groupe||'—'}</td>
+      <td><span class="status-${statusClass(m.statut)}">${m.statut||'—'}</span></td>
+      <td><button class="btn-voir">Voir →</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function sortTable(col) {
+  if (currentSort.col === col) currentSort.dir = currentSort.dir==='asc'?'desc':'asc';
+  else { currentSort.col=col; currentSort.dir='asc'; }
+  document.querySelectorAll('thead th').forEach(th => th.classList.remove('sorted-asc','sorted-desc'));
+  document.getElementById('sort-by').value = col;
+  applyFilters();
+}
+
+// ═══ CARDS ═══
+function renderCards() {
+  const grid = document.getElementById('view-cards');
+  const empty = document.getElementById('empty-cards');
+  grid.innerHTML = '';
+  if (!filtered.length) { empty.style.display='block'; grid.style.display='none'; return; }
+  empty.style.display='none';
+  grid.style.display='grid';
+  filtered.forEach((m, i) => {
+    const card = document.createElement('div');
+    card.className = 'media-card';
+    card.onclick = () => openModal(i);
+    const links = [];
+    if (m.site) links.push(`<a href="${m.site}" target="_blank" class="link-icon" onclick="event.stopPropagation()" title="Site">🌐</a>`);
+    if (m.facebook) links.push(`<a href="${m.facebook}" target="_blank" class="link-icon" onclick="event.stopPropagation()" title="Facebook">f</a>`);
+    if (m.instagram) links.push(`<a href="${m.instagram}" target="_blank" class="link-icon" onclick="event.stopPropagation()" title="Instagram">📸</a>`);
+    if (m.youtube) links.push(`<a href="${m.youtube}" target="_blank" class="link-icon" onclick="event.stopPropagation()" title="YouTube">▶</a>`);
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="card-avatar" style="background:${TYPE_BG[m.type]||'#f5f5f7'}">${TYPE_ICONS[m.type]||'📡'}</div>
+        <div class="card-title-wrap">
+          <div class="card-name" title="${m.nom}">${m.nom}</div>
+          <div class="card-group">${m.groupe||m.ile}</div>
+        </div>
+      </div>
+      <div class="card-badges">
+        <span class="type-badge type-${m.type}">${typeLabel(m.type)}</span>
+        <span class="isle-badge">${m.ile}</span>
+        <span class="status-${statusClass(m.statut)}" style="font-size:10px">${m.statut}</span>
+      </div>
+      <div class="card-contacts">
+        ${m.tel ? `<div class="contact-row"><div class="contact-icon">📞</div><div class="contact-text"><a href="tel:${m.tel.replace(/\s/g,'')}" onclick="event.stopPropagation()">${m.tel}</a></div></div>` : ''}
+        ${m.tel2 ? `<div class="contact-row"><div class="contact-icon">📞</div><div class="contact-text" style="color:var(--text-tertiary)">${m.tel2}</div></div>` : ''}
+        ${m.email ? `<div class="contact-row"><div class="contact-icon">✉</div><div class="contact-text"><a href="mailto:${m.email}" onclick="event.stopPropagation()">${m.email}</a></div></div>` : ''}
+        ${m.frequence ? `<div class="contact-row"><div class="contact-icon">📡</div><div class="contact-text" style="font-size:11px">${m.frequence}</div></div>` : ''}
+        ${m.adresse ? `<div class="contact-row"><div class="contact-icon">📍</div><div class="contact-text" style="font-size:11px">${m.adresse}</div></div>` : ''}
+      </div>
+      ${m.directeur||links.length ? `<div class="card-footer"><div class="card-director">${m.directeur?`<strong>${m.directeur.split('(')[0].trim()}</strong>`:''}</div><div class="card-links">${links.join('')}</div></div>` : ''}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ═══ MODAL ═══
+function openModal(idx) {
+  const m = filtered[idx];
+  const SECTIONS = [
+    {title:"📍 Coordonnées", fields:[
+      ['Adresse', m.adresse],
+      ['Téléphone', m.tel ? `<a href="tel:${m.tel.replace(/\s/g,'')}">${m.tel}</a>` : null],
+      ['Téléphone 2', m.tel2],
+      ['Site web', m.site ? `<a href="${m.site}" target="_blank">${m.site}</a>` : null],
+    ]},
+    {title:"✉ Contacts email", fields:[
+      ['Email général', m.email ? `<a href="mailto:${m.email}">${m.email}</a>` : null],
+      ['Email régie/pub', m.email_pub ? `<a href="mailto:${m.email_pub}">${m.email_pub}</a>` : null],
+    ]},
+    {title:"📢 Régie publicitaire", fields:[
+      ['Tél. régie/pub', m.tel_pub],
+      ['Responsable pub', m.responsable_pub],
+    ]},
+    {title:"👤 Équipe dirigeante", fields:[
+      ['Directeur/PDG', m.directeur],
+      ['Rédacteur en chef', m.redac_chef],
+    ]},
+    {title:"📡 Diffusion", fields:[
+      ['Fréquence / Canal', m.frequence],
+      ['Groupe / Éditeur', m.groupe],
+    ]},
+    {title:"🔗 Réseaux sociaux", fields:[
+      ['Facebook', m.facebook ? `<a href="${m.facebook}" target="_blank">${m.facebook}</a>` : null],
+      ['Instagram', m.instagram ? `<a href="${m.instagram}" target="_blank">${m.instagram}</a>` : null],
+      ['YouTube', m.youtube ? `<a href="${m.youtube}" target="_blank">${m.youtube}</a>` : null],
+    ]},
+    {title:"⚖️ Informations légales", fields:[
+      ['SIRET', m.siret],
+      ['Statut', m.statut ? `<span class="status-${statusClass(m.statut)}">${m.statut}</span>` : null],
+    ]},
+    {title:"📝 Notes", fields:[
+      ['Notes', m.notes],
+    ]},
+  ];
+
+  let html = `
+    <div class="modal-header">
+      <div class="modal-avatar" style="background:${TYPE_BG[m.type]||'#f5f5f7'}">${TYPE_ICONS[m.type]||'📡'}</div>
+      <div style="flex:1;min-width:0">
+        <div class="modal-title">${m.nom}</div>
+        <div class="modal-type-group">
+          <span class="type-badge type-${m.type}">${typeLabel(m.type)}</span>
+          <span class="isle-badge">${m.ile}</span>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-body">`;
+
+  SECTIONS.forEach(sec => {
+    const rows = sec.fields.filter(([,v]) => v);
+    if (!rows.length) return;
+    html += `<div class="modal-section"><div class="modal-section-title">${sec.title}</div>`;
+    rows.forEach(([label, val]) => {
+      html += `<div class="modal-row"><div class="modal-row-label">${label}</div><div class="modal-row-value">${val}</div></div>`;
+    });
+    html += `</div>`;
+  });
+
+  html += `</div>`;
+  document.getElementById('modal-content').innerHTML = html;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e) { if (e.target === document.getElementById('modal')) document.getElementById('modal').classList.remove('open'); }
+function closeModalBtn() { document.getElementById('modal').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('modal').classList.remove('open'); });
+
+// ═══ VIEW ═══
+function setView(v) {
+  currentView = v;
+  document.getElementById('view-table').style.display = v==='table'?'block':'none';
+  document.getElementById('view-cards').style.display = v==='cards'?'grid':'none';
+  document.getElementById('btn-table').classList.toggle('active', v==='table');
+  document.getElementById('btn-cards').classList.toggle('active', v==='cards');
+  applyFilters();
+}
+
+// ═══ EXPORT CSV ═══
+function exportCSV() {
+  const cols = ['nom','type','ile','groupe','frequence','adresse','tel','tel2','tel_pub','email','email_pub','site','facebook','instagram','youtube','directeur','redac_chef','responsable_pub','siret','statut','notes'];
+  const rows = [cols.join(';')];
+  filtered.forEach(m => {
+    rows.push(cols.map(c => `"${(m[c]||'').replace(/"/g,'""')}"`).join(';'));
+  });
+  const blob = new Blob(['\uFEFF'+rows.join('\n')], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download='presse-guadeloupe-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click(); URL.revokeObjectURL(url);
+}
+
+init();
+</script>
+</body>
+</html>
